@@ -39,8 +39,8 @@ const FAQS = [
     a: "Yes. Letconvo is designed to answer calls around the clock, so callers can share their name, phone number, reason for calling, and other details your team needs to follow up."
   },
   {
-    q: "Does Letconvo clone voices or imitate real people?",
-    a: "No. Letconvo's AI receptionist uses a standard, pre-built synthetic voice. It does not clone, copy, or imitate any real person's voice, and it does not create images or videos. It speaks only on behalf of your business, and it confirms it is an automated AI assistant whenever a caller asks."
+    q: "Does LetConvo support voice cloning or impersonation?",
+    a: "No. LetConvo is a business communication and appointment management platform that uses preconfigured synthetic voices for automated telephone conversations. LetConvo does not provide voice cloning, deepfake generation, celebrity impersonation, or unauthorized replication of real individuals' voices. The platform strictly prohibits identity impersonation, fraudulent communications, and deceptive use of artificial intelligence.",
   },
   {
     q: "Can Letconvo book and reschedule appointments?",
