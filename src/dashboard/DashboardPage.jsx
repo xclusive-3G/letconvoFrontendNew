@@ -25,6 +25,8 @@ const PAGE_MAP = {
 
 function getInitialActivePage() {
   const params = new URLSearchParams(window.location.search);
+  // Back from checkout: open Balance so the payment result is shown.
+  if (params.get("checkout")) return "balance";
   return params.get("settings") ? "settings" : "overview";
 }
 

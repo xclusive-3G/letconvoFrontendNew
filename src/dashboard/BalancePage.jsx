@@ -55,6 +55,7 @@ function TopUpModal({ onClose, onCheckout }) {
   const [error, setError] = useState(null);
   const presets = [50, 100, 200, 500];
   const finalAmt = custom ? parseFloat(custom) : amount;
+  const amountOk = Number.isInteger(finalAmt) && finalAmt >= 10 && finalAmt <= 2000;
   const mins = Math.round(finalAmt / DOLLARS_PER_MINUTE);
 
   const doConfirm = async () => {
@@ -62,7 +63,7 @@ function TopUpModal({ onClose, onCheckout }) {
     setStep(2);
     try {
       await onCheckout(finalAmt);
-      // onCheckout redirects the whole page to Paystack on success, so no
+      // onCheckout redirects the whole page to checkout on success, so no
       // further local state change is needed here if it resolves.
     } catch (err) {
       setStep(1);
@@ -104,73 +105,20 @@ function TopUpModal({ onClose, onCheckout }) {
               </div>
               <div style={{ fontSize: 11, color: "#8B7060", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}>
                 <span className="material-symbols-outlined" style={{ fontSize: 14, color: Pr }}>lock</span>
-                You'll enter payment details securely on Paystack's checkout page
+                You'll enter payment details on our secure checkout page
               </div>
+              {!amountOk && (
+                <div style={{ marginBottom: 14, fontSize: 11.5, color: "#8B7060" }}>Enter a whole-dollar amount from $10 to $2,000.</div>
+              )}
               {error && (
                 <div style={{ marginBottom: 14, padding: "9px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 6, fontSize: 11.5, color: "#b91c1c" }}>{error}</div>
               )}
-              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: .97 }} onClick={doConfirm} disabled={step === 2}
+              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: .97 }} onClick={doConfirm} disabled={step === 2 || !amountOk}
                 style={{ width: "100%", padding: "11px", background: step === 2 ? "#c4a97a" : Pr, color: "#fff", border: "none", borderRadius: 6, cursor: step === 2 ? "wait" : "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.08em", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                 {step === 2 ? (<><motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: .8, ease: "linear" }} className="material-symbols-outlined" style={{ fontSize: 15 }}>autorenew</motion.span>Redirecting to checkout…</>) : `Continue to Checkout — $${finalAmt.toFixed(2)}`}
               </motion.button>
             </div>
           </>
-      </motion.div>
-    </>
-  );
-}
-
-function AddCardModal({ onClose }) {
-  const [num, setNum] = useState("");
-  const [exp, setExp] = useState("");
-  const [cvv, setCvv] = useState("");
-  const [name, setName] = useState("");
-  const [done, setDone] = useState(false);
-  const fmt4 = v => v.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
-  const fmtE = v => v.replace(/\D/g, "").slice(0, 4).replace(/^(.{2})/, "$1/");
-  return (
-    <>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 300 }} />
-      <motion.div initial={{ opacity: 0, scale: .94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .94 }} transition={{ duration: .28, ease: [.16, 1, .3, 1] }}
-        style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%,-50%)", background: "#fff", borderRadius: 10, width: 360, boxShadow: "0 20px 60px rgba(0,0,0,.18)", zIndex: 400, overflow: "hidden" }}>
-        <div style={{ padding: "15px 20px", borderBottom: "1px solid #f0ebe4", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 14, color: "#1A1614" }}>Add Payment Method</div>
-          <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer" }}><span className="material-symbols-outlined" style={{ fontSize: 19, color: "#8B7060" }}>close</span></button>
-        </div>
-        <div style={{ padding: "18px 20px" }}>
-          <div style={{ background: "linear-gradient(135deg,#2d2416,#8B6E3C)", borderRadius: 10, padding: "18px 20px", marginBottom: 18, color: "#fff", position: "relative", overflow: "hidden" }}>
-            <div style={{ position: "absolute", top: -20, right: -20, width: 80, height: 80, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
-            <div style={{ fontFamily: "Syne,sans-serif", fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", opacity: .6, marginBottom: 16 }}>LETCONVO AI</div>
-            <div style={{ fontFamily: "monospace", fontSize: 16, letterSpacing: "0.15em", marginBottom: 14 }}>{(num || "•••• •••• •••• ••••").padEnd(19, "•").slice(0, 19)}</div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-              <div><div style={{ fontSize: 8, opacity: .55, marginBottom: 2 }}>CARD HOLDER</div><div style={{ fontSize: 11, fontWeight: 600 }}>{name || "YOUR NAME"}</div></div>
-              <div><div style={{ fontSize: 8, opacity: .55, marginBottom: 2 }}>EXPIRES</div><div style={{ fontSize: 11, fontWeight: 600 }}>{exp || "MM/YY"}</div></div>
-            </div>
-          </div>
-          {[{ l: "Card Number", v: num, s: v => setNum(fmt4(v)), ph: "4242 4242 4242 4242", mx: 19 }, { l: "Cardholder Name", v: name, s: setName, ph: "Sarah Adeyemi", mx: 40 }].map(f => (
-            <div key={f.l} style={{ marginBottom: 12 }}>
-              <label style={{ display: "block", fontSize: 9, fontFamily: "Syne,sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8B7060", marginBottom: 4 }}>{f.l}</label>
-              <input value={f.v} onChange={e => f.s(e.target.value)} placeholder={f.ph} maxLength={f.mx}
-                style={{ width: "100%", border: "1px solid #e8e2d8", borderRadius: 5, padding: "8px 11px", fontSize: 13, color: "#1A1614", fontFamily: "DM Sans,sans-serif", outline: "none" }} />
-            </div>
-          ))}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
-            <div>
-              <label style={{ display: "block", fontSize: 9, fontFamily: "Syne,sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8B7060", marginBottom: 4 }}>Expiry</label>
-              <input value={exp} onChange={e => setExp(fmtE(e.target.value))} placeholder="MM/YY" maxLength={5}
-                style={{ width: "100%", border: "1px solid #e8e2d8", borderRadius: 5, padding: "8px 11px", fontSize: 13, color: "#1A1614", fontFamily: "DM Sans,sans-serif", outline: "none" }} />
-            </div>
-            <div>
-              <label style={{ display: "block", fontSize: 9, fontFamily: "Syne,sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8B7060", marginBottom: 4 }}>CVV</label>
-              <input value={cvv} onChange={e => setCvv(e.target.value.slice(0, 3))} placeholder="•••" maxLength={3}
-                style={{ width: "100%", border: "1px solid #e8e2d8", borderRadius: 5, padding: "8px 11px", fontSize: 13, color: "#1A1614", fontFamily: "DM Sans,sans-serif", outline: "none" }} />
-            </div>
-          </div>
-          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: .97 }} onClick={() => { setDone(true); setTimeout(onClose, 1200); }}
-            style={{ width: "100%", padding: "10px", background: done ? "#10b981" : Pr, color: "#fff", border: "none", borderRadius: 5, cursor: "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            {done ? "Card Saved ✓" : "Save Card"}
-          </motion.button>
-        </div>
       </motion.div>
     </>
   );
@@ -201,7 +149,7 @@ const fetchBillingSummary = async () => {
   };
 };
 
-// Starts real Paystack Checkout for either a subscription (mode: "subscription",
+// Starts hosted checkout (Creem) for either a subscription (mode: "subscription",
 // planSlug) or a one-time top-up (mode: "topup", amount), then redirects the
 // whole page there — we never collect card details ourselves. Throws on
 // failure so callers can show the error inline instead of navigating away.
@@ -251,7 +199,6 @@ export default function BalancePage({ setActivePage }) {
   const balanceData = billingData?.balance;
   const transactions = billingData?.transactions || [];
   const plans = billingData?.plans || [];
-  const paymentMethods = billingData?.paymentMethods || [];
   // const Pr = "#8B6E3C";
 
   // const [balanceData, setBalanceData] = useState(null);
@@ -260,7 +207,6 @@ export default function BalancePage({ setActivePage }) {
   // const [paymentMethods, setPaymentMethods] = useState([]);
 
   const [showTopUp, setShowTopUp] = useState(false);
-  const [showCard, setShowCard] = useState(false);
 
   const [autoTopUp, setAutoTopUp] = useState(false);
   const [threshold, setThreshold] = useState(3);
@@ -275,6 +221,21 @@ export default function BalancePage({ setActivePage }) {
   const [minutes, setMinutes] = useState(0);
 
   const [checkoutNotice, setCheckoutNotice] = useState(null);
+  const [openingPortal, setOpeningPortal] = useState(false);
+  const [portalError, setPortalError] = useState(null);
+
+  const handleManageBilling = async () => {
+    setPortalError(null);
+    setOpeningPortal(true);
+    try {
+      const token = localStorage.getItem("token");
+      const res = await axios.post(`${API_BASE}/billing/portal`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      window.location.href = res.data.url;
+    } catch (err) {
+      setOpeningPortal(false);
+      setPortalError(err?.response?.data?.error || "Couldn't open billing management. Please try again.");
+    }
+  };
   const [subscribingPlan, setSubscribingPlan] = useState(null);
   const [planError, setPlanError] = useState(null);
 
@@ -291,11 +252,11 @@ export default function BalancePage({ setActivePage }) {
     if (!result) return;
 
     const reference = params.get("reference") || params.get("trxref");
+    const checkoutId = params.get("checkout_id");
 
     const cleanUp = () => {
-      params.delete("checkout");
-      params.delete("reference");
-      params.delete("trxref");
+      ["checkout", "reference", "trxref", "checkout_id", "order_id", "customer_id",
+        "subscription_id", "product_id", "request_id", "signature"].forEach((k) => params.delete(k));
       const newSearch = params.toString();
       window.history.replaceState(
         null,
@@ -304,15 +265,16 @@ export default function BalancePage({ setActivePage }) {
       );
     };
 
-    if (result === "verify" && reference) {
+    if (result === "verify" && (checkoutId || reference)) {
       const token = localStorage.getItem("token");
       axios.get(`${API_BASE}/billing/verify`, {
-        params: { reference },
+        params: checkoutId ? { checkout_id: checkoutId } : { reference },
         headers: { Authorization: `Bearer ${token}` }
       }).then((res) => {
         const ok = res.data?.status === "success";
         setCheckoutNotice(ok ? "success" : "cancel");
-        if (ok) refetch();
+        // Credits arrive by webhook a few seconds after the redirect.
+        if (ok) [2000, 6000, 15000].forEach((ms) => setTimeout(() => refetch(), ms));
       }).catch(() => {
         setCheckoutNotice("cancel");
       }).finally(cleanUp);
@@ -469,7 +431,7 @@ export default function BalancePage({ setActivePage }) {
             {checkoutNotice === "success" ? "check_circle" : "info"}
           </span>
           <span style={{ fontSize: 12.5, color: "#1A1614", flex: 1 }}>
-            {checkoutNotice === "success" ? "Payment successful — your balance has been updated." : "Checkout was canceled — no charge was made."}
+            {checkoutNotice === "success" ? "Payment successful. Your plan and minutes will update within a minute." : "Checkout was canceled — no charge was made."}
           </span>
           <button onClick={() => setCheckoutNotice(null)} style={{ background: "none", border: "none", cursor: "pointer" }}>
             <span className="material-symbols-outlined" style={{ fontSize: 15, color: "#8B7060" }}>close</span>
@@ -558,7 +520,9 @@ export default function BalancePage({ setActivePage }) {
             <div style={{ fontSize: 11, color: "#8B7060", marginBottom: 8 }}>Next billing: <strong style={{ color: "#1A1614" }}>{balanceData?.nextBillingDate || "N/A"}</strong></div>
             <button
               onClick={() => {
-                if (typeof setActivePage === "function") {
+                if (balanceData?.canManageBilling) {
+                  handleManageBilling();
+                } else if (typeof setActivePage === "function") {
                   setActivePage("settings");
                 }
               }}
@@ -572,6 +536,13 @@ export default function BalancePage({ setActivePage }) {
 
       {/* Auto top-up + Payment methods */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+        {!balanceData?.autoTopUpAvailable ? (
+        <Section title="Auto Top-Up" icon="autorenew">
+          <p style={{ fontSize: 12, color: "#8B7060", lineHeight: 1.55 }}>
+            Automatic top-ups are coming soon. Until then, use <strong>Top Up Balance</strong> above to add minutes whenever you need them. Your plan's minutes refresh every month.
+          </p>
+        </Section>
+        ) : (
         <Section title="Auto Top-Up" icon="autorenew" action={<Toggle value={autoTopUp} onChange={handleAutoTopUpToggle} />}>
           <p style={{ fontSize: 12, color: "#8B7060", marginBottom: 14, lineHeight: 1.55 }}>Automatically top up when minutes fall below threshold. Never let your AI go offline.</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, opacity: autoTopUp ? 1 : .4, pointerEvents: autoTopUp ? "all" : "none", transition: "opacity 0.2s" }}>
@@ -599,31 +570,24 @@ export default function BalancePage({ setActivePage }) {
           )}
           {autoTopUpError && <div style={{ marginTop: 10, padding: "8px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 6, fontSize: 11, color: "#b91c1c" }}>{autoTopUpError}</div>}
         </Section>
+        )}
 
-        <Section title="Payment Methods" icon="credit_card"
-          action={<button onClick={() => setShowCard(true)} style={{ display: "flex", alignItems: "center", gap: 5, padding: "4px 10px", background: `${Pr}10`, color: Pr, border: `1px solid ${Pr}25`, borderRadius: 4, cursor: "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}><span className="material-symbols-outlined" style={{ fontSize: 13 }}>add</span>Add</button>}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {paymentMethods.map(pm => (
-              <div key={pm.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", background: "#fdf9f5", borderRadius: 7, border: `1px solid ${pm.default ? `${Pr}40` : "#f0ebe4"}` }}>
-                <div style={{ width: 44, height: 28, borderRadius: 4, background: "linear-gradient(135deg,#2d2416,#8B6E3C)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <span style={{ color: "#fff", fontSize: 8, fontFamily: "Syne,sans-serif", fontWeight: 700, textTransform: "uppercase" }}>{pm.type}</span>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 12, fontFamily: "Syne,sans-serif", fontWeight: 600, color: "#1A1614" }}>{pm.type.charAt(0).toUpperCase() + pm.type.slice(1)} •••• {pm.last4}</div>
-                  <div style={{ fontSize: 10, color: "#8B7060" }}>Expires {pm.expiry}</div>
-                </div>
-                {pm.default && <span style={{ padding: "2px 8px", borderRadius: 100, fontSize: 9, fontFamily: "Syne,sans-serif", fontWeight: 700, background: "#ecfdf5", color: "#10b981", textTransform: "uppercase", letterSpacing: "0.08em" }}>Default</span>}
-                <button style={{ background: "none", border: "none", cursor: "pointer", padding: 2 }}><span className="material-symbols-outlined" style={{ fontSize: 15, color: "#c4a97a" }}>more_vert</span></button>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #f0ebe4" }}>
-            <div style={{ fontSize: 10, color: "#8B7060", marginBottom: 7 }}>Accepted payment methods</div>
-            <div style={{ display: "flex", gap: 6 }}>
-              {["Visa", "Mastercard", "Verve", "PayPal"].map(c => (
-                <span key={c} style={{ padding: "3px 8px", border: "1px solid #e8e2d8", borderRadius: 3, fontSize: 10, fontFamily: "Syne,sans-serif", fontWeight: 600, color: "#4E4439" }}>{c}</span>
-              ))}
-            </div>
+        <Section title="Payment & Invoices" icon="credit_card">
+          <p style={{ fontSize: 12, color: "#8B7060", marginBottom: 14, lineHeight: 1.55 }}>
+            Payments are processed securely by Creem, our payment partner. Your card details are never stored on Letconvo.
+          </p>
+          {balanceData?.canManageBilling ? (
+            <button onClick={handleManageBilling} disabled={openingPortal}
+              style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", background: Pr, color: "#fff", border: "none", borderRadius: 5, cursor: openingPortal ? "wait" : "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 15 }}>open_in_new</span>
+              {openingPortal ? "Opening…" : "Manage billing"}
+            </button>
+          ) : (
+            <div style={{ fontSize: 11.5, color: "#4E4439" }}>Once you subscribe, you can change your card, download invoices, or cancel here.</div>
+          )}
+          {portalError && <div style={{ marginTop: 10, padding: "8px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 6, fontSize: 11, color: "#b91c1c" }}>{portalError}</div>}
+          <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #f0ebe4", fontSize: 10, color: "#8B7060" }}>
+            Major credit and debit cards accepted. Sales tax is calculated at checkout.
           </div>
         </Section>
       </div>
@@ -718,7 +682,6 @@ export default function BalancePage({ setActivePage }) {
 
       <AnimatePresence>
         {showTopUp && <TopUpModal onClose={() => setShowTopUp(false)} onCheckout={(amt) => startCheckout("topup", { amount: amt })} />}
-        {showCard && <AddCardModal onClose={() => setShowCard(false)} />}
       </AnimatePresence>
     </div>
   );

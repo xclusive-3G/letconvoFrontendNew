@@ -76,7 +76,7 @@ export default function DashboardAlerts({ setActivePage }) {
   const isNeedsSubscription = alert.type === "needsSubscription";
   const hasAction = isLowCredit || isNeedsSubscription;
 
-  // Trial-ended goes straight to Paystack checkout for the plan picked at
+  // Trial-ended goes straight to checkout for the plan picked at
   // signup — low-credit just opens the balance page, since a top-up needs
   // the user to pick an amount there first.
   const handlePrimaryAction = async () => {
