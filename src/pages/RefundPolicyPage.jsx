@@ -6,7 +6,7 @@ import {
   SUPPORT_EMAIL,
   REFUND_WINDOW_DAYS,
   LEGAL_LAST_UPDATED,
-  PADDLE_MOR_NOTICE
+  MOR_NOTICE
 } from "../config/legal";
 
 const SECTIONS = [
@@ -23,7 +23,7 @@ const SECTIONS = [
     title: "2. How to Request a Refund",
     items: [
       `Email us at ${SUPPORT_EMAIL} from the email address on your account, or`,
-      "Contact Paddle, our payment provider, directly at paddle.net, where you can look up your order and request a refund.",
+      "Contact Creem, our payment provider and Merchant of Record, through creem.io to request a refund directly from them.",
       "Please include your order number or the email address you used at checkout so we can find your payment quickly."
     ]
   },
@@ -31,9 +31,9 @@ const SECTIONS = [
     id: "processing",
     title: "3. How Refunds Are Processed",
     content: [
-      PADDLE_MOR_NOTICE,
+      MOR_NOTICE,
       "Approved refunds are returned to the original payment method used at checkout. Depending on your bank or card issuer, it usually takes 5–10 business days for the money to appear on your statement.",
-      "Refunds are issued in the same currency you paid in (for example US dollars or Canadian dollars), including any sales tax that was charged."
+      "Refunds are issued in US dollars, the currency you paid in, including any sales tax that was charged."
     ]
   },
   {

@@ -8,7 +8,7 @@ import {
   SITE,
   REFUND_WINDOW_DAYS,
   LEGAL_LAST_UPDATED,
-  PADDLE_MOR_NOTICE
+  MOR_NOTICE
 } from "../config/legal";
 
 const LAST_UPDATED = LEGAL_LAST_UPDATED;
@@ -101,12 +101,12 @@ const SECTIONS = [
     id: "payment",
     title: "7. Payment, Billing & Refunds",
     items: [
-      PADDLE_MOR_NOTICE,
-      "Prices are shown in your local currency where available (US dollars for customers in the United States, Canadian dollars for customers in Canada).",
-      "All subscription fees are billed in advance on a monthly or annual basis, depending on your chosen plan.",
-      "You authorize Paddle, on our behalf, to charge your designated payment method on each billing cycle renewal date.",
-      "Applicable taxes (including sales tax, GST, or HST) are calculated and collected by Paddle at checkout.",
-      "Minute overages beyond your plan's included allowance will be billed at the applicable per-minute rate shown in your account dashboard.",
+      MOR_NOTICE,
+      "All prices are in US dollars.",
+      "Subscription fees are billed monthly in advance.",
+      "You authorize Creem, on our behalf, to charge your designated payment method on each monthly renewal date.",
+      "Applicable taxes (including sales tax, GST, or HST) are calculated and collected by Creem at checkout.",
+      "Usage beyond your plan's included minutes is drawn from your prepaid balance, which you can top up at any time from your account dashboard. You are never charged for extra usage automatically.",
       "We offer 15 minutes of free AI calling credit for new accounts. No credit card is required. This free credit is limited to one per business or individual.",
       `Every payment is covered by a ${REFUND_WINDOW_DAYS}-day money-back guarantee: you can request a full refund within ${REFUND_WINDOW_DAYS} days of any payment, for any reason. See our Refund Policy at ${SITE}/refund-policy for details.`,
       "Failed payments may result in service interruption. We will attempt to notify you before suspending your account.",
@@ -336,7 +336,7 @@ export default function TermsPage({ setPage }) {
                     ["warning","AI outputs may contain errors — verify critical info"],
                     ["info","Cancel anytime from your dashboard"],
                     ["check_circle",`${REFUND_WINDOW_DAYS}-day money-back guarantee on every payment`],
-                    ["info","Payments are processed by Paddle.com, our Merchant of Record"],
+                    ["info","Payments are processed by Creem, our Merchant of Record"],
                     ["info","Governed by Nigerian law, Lagos courts"],
                   ].map(([icon,text],i) => (
                     <div key={i} className="flex items-start gap-2 text-[12px] text-[#4E4439]/80">

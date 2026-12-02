@@ -113,7 +113,7 @@ const SECTIONS = [
         heading: "Service providers (data processors):",
         items: [
           "Cloud hosting and infrastructure providers (e.g. AWS, Google Cloud)",
-          "Paddle.com, our Merchant of Record, which processes all payments, invoices, and taxes and handles card data under its own PCI-DSS compliance and privacy policy",
+          "Creem (creem.io), our Merchant of Record, which processes all payments, invoices, and taxes and handles card data under its own PCI-DSS compliance and privacy policy",
           "SMS/communication providers for sending confirmation messages",
           "Analytics tools for aggregated, anonymised usage statistics",
         ],
