@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import OfficeBg from "../assets/office-bg.png";
+import SiteBg from "../assets/letconvo-bg.svg";
 
 export default function AnimatedBg() {
   const imgRef = useRef(null);
@@ -18,7 +18,7 @@ export default function AnimatedBg() {
   return (
     <>
       <div id="bg-layer">
-        <img ref={imgRef} src={OfficeBg} alt="" />
+        <img ref={imgRef} src={SiteBg} alt="" />
       </div>
       <div id="light-leak" />
       <ProgressBar />

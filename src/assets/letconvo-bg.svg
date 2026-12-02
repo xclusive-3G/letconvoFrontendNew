@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <!-- Letconvo site background: a phone answering a call, linked to a booking
+       calendar and message/confirmation icons. Original artwork, no people. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03161a"/>
+      <stop offset="0.55" stop-color="#08343a"/>
+      <stop offset="1" stop-color="#0c4a50"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1500" cy="540" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1fb5b0" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#0e6f73" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0e6f73" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="380" cy="980" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B6E3C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8B6E3C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fe0d6"/>
+      <stop offset="1" stop-color="#3fbdb3"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9eef0"/>
+      <stop offset="1" stop-color="#9aa9ad"/>
+    </linearGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#5fd3c8" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <path id="handset" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#dots)"/>
+  <rect width="1920" height="1080" fill="url(#warm)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- signal rings around the phone -->
+  <g fill="none" stroke="#5fd3c8">
+    <circle cx="1500" cy="540" r="390" stroke-opacity="0.10" stroke-width="2"/>
+    <circle cx="1500" cy="540" r="480" stroke-opacity="0.07" stroke-width="2"/>
+    <circle cx="1500" cy="540" r="580" stroke-opacity="0.05" stroke-width="2"/>
+  </g>
+
+  <!-- connector lines -->
+  <g fill="none" stroke="#8fe6dc" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1500 250 V110 H1600"/>
+    <path d="M1630 330 H1670 V210 H1700"/>
+    <path d="M1630 420 H1748"/>
+    <path d="M1630 520 H1880"/>
+    <path d="M1370 600 H1290 V770 H1230"/>
+    <path d="M1500 820 V950 H1302"/>
+  </g>
+  <g fill="#8fe6dc">
+    <circle cx="1600" cy="110" r="9"/>
+    <circle cx="1230" cy="770" r="8"/>
+    <circle cx="1880" cy="520" r="8"/>
+  </g>
+
+  <!-- phone -->
+  <g transform="translate(170 0)">
+  <g filter="url(#shadow)">
+    <rect x="1190" y="240" width="280" height="580" rx="46" fill="url(#frame)"/>
+  </g>
+  <rect x="1202" y="252" width="256" height="556" rx="36" fill="#0b1b1e"/>
+  <rect x="1212" y="262" width="236" height="536" rx="30" fill="url(#screen)"/>
+  <rect x="1285" y="270" width="90" height="22" rx="11" fill="#0b1b1e"/>
+  <g font-family="'DM Sans', Arial, sans-serif" text-anchor="middle" fill="#0b3a3d">
+    <text x="1330" y="345" font-size="17" font-weight="700" letter-spacing="2" fill-opacity="0.75">INCOMING CALL</text>
+    <text x="1330" y="378" font-size="24" font-weight="700">Answered by AI</text>
+  </g>
+  <circle cx="1330" cy="500" r="74" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="1330" cy="500" r="52" fill="#ffffff"/>
+  <use href="#handset" transform="translate(1306 476) scale(2)" fill="#2fb3a8"/>
+  <!-- voice wave -->
+  <g fill="#0b3a3d" fill-opacity="0.55">
+    <rect x="1262" y="618" width="8" height="20" rx="4"/>
+    <rect x="1280" y="606" width="8" height="44" rx="4"/>
+    <rect x="1298" y="596" width="8" height="64" rx="4"/>
+    <rect x="1316" y="610" width="8" height="36" rx="4"/>
+    <rect x="1334" y="600" width="8" height="56" rx="4"/>
+    <rect x="1352" y="612" width="8" height="32" rx="4"/>
+    <rect x="1370" y="604" width="8" height="48" rx="4"/>
+    <rect x="1388" y="618" width="8" height="20" rx="4"/>
+  </g>
+  <circle cx="1330" cy="740" r="30" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="1330" cy="740" r="19" fill="#ffffff"/>
+
+  </g>
+
+  <!-- calendar card -->
+  <g transform="translate(1490 620) scale(0.8) translate(-860 -330)">
+  <g filter="url(#shadow)">
+    <rect x="860" y="330" width="380" height="300" rx="22" fill="#fbfaf7"/>
+    <path d="M860 352a22 22 0 0 1 22-22h336a22 22 0 0 1 22 22v40H860z" fill="#2fb3a8"/>
+  </g>
+  <g font-family="'DM Sans', Arial, sans-serif" text-anchor="middle">
+    <text x="1050" y="370" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="2">BOOKINGS</text>
+    <g font-size="15" font-weight="700" fill="#8a8f90">
+      <text x="905" y="425">S</text><text x="955" y="425">M</text><text x="1005" y="425">T</text>
+      <text x="1055" y="425">W</text><text x="1105" y="425">T</text><text x="1155" y="425">F</text><text x="1205" y="425">S</text>
+    </g>
+    <g font-size="17" fill="#2b3638">
+      <text x="955" y="465">1</text><text x="1005" y="465">2</text><text x="1055" y="465">3</text>
+      <text x="1105" y="465">4</text><text x="1155" y="465">5</text><text x="1205" y="465">6</text>
+      <text x="905" y="505">7</text><text x="955" y="505">8</text><text x="1005" y="505">9</text>
+      <text x="1055" y="505">10</text><text x="1105" y="505">11</text><text x="1155" y="505">12</text><text x="1205" y="505">13</text>
+      <text x="905" y="545">14</text><text x="955" y="545">15</text>
+      <text x="1055" y="545">17</text><text x="1105" y="545">18</text><text x="1155" y="545">19</text><text x="1205" y="545">20</text>
+      <text x="905" y="585">21</text><text x="955" y="585">22</text><text x="1005" y="585">23</text>
+      <text x="1055" y="585">24</text><text x="1105" y="585">25</text><text x="1155" y="585">26</text><text x="1205" y="585">27</text>
+    </g>
+    <circle cx="1005" cy="539" r="20" fill="#8B6E3C"/>
+    <text x="1005" y="545" font-size="17" font-weight="700" fill="#ffffff">16</text>
+  </g>
+
+  </g>
+
+  <!-- side icons -->
+  <g filter="url(#shadow)">
+    <rect x="1700" y="150" width="120" height="120" rx="28" fill="#2fb3a8"/>
+  </g>
+  <use href="#handset" transform="translate(1724 174) scale(3)" fill="#ffffff"/>
+
+  <g fill="#2fb3a8" stroke="#bff3ec" stroke-width="3">
+    <circle cx="1790" cy="420" r="42"/>
+    <circle cx="1260" cy="950" r="42"/>
+  </g>
+  <!-- message bubble -->
+  <path d="M1770 404h40a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-24l-12 10v-10h-4a8 8 0 0 1-8-8v-22a8 8 0 0 1 8-8z" fill="#ffffff"/>
+  <!-- confirmation check -->
+  <path d="M1240 950l14 14 26-28" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
