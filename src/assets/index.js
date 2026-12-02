@@ -1,2 +1,3 @@
-// Site background artwork (used by components/AnimatedBg.jsx)
-export { default as SiteBg } from "./letconvo-bg.svg";
+// Background image — imported as asset
+// Place your office-bg.png in src/assets/ or public/
+export { default as OfficeBg } from "./office-bg.png";

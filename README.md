@@ -11,10 +11,11 @@
 luminous-ai-project/
 ├── public/
 │   ├── index.html          # HTML shell
-│   └── manifest.json       # PWA manifest
+│   ├── manifest.json       # PWA manifest
+│   └── office-bg.png       # Background image (copy)
 ├── src/
 │   ├── assets/
-│   │   ├── letconvo-bg.svg # Background artwork (used in components)
+│   │   ├── office-bg.png   # Background image (used in components)
 │   │   └── index.js        # Asset exports
 │   ├── components/
 │   │   ├── AnimatedBg.jsx  # Ken Burns + parallax background
@@ -99,7 +100,7 @@ The optimised output will be in the `build/` folder.
 
 ## 🖼️ Background Image
 
-The animated background (`src/assets/letconvo-bg.svg`) uses three motion layers:
+The animated office background (`src/assets/office-bg.png`) uses three motion layers:
 
 1. **Ken Burns** — slow 32-second zoom + drift (`@keyframes kb`)
 2. **Shimmer overlay** — 10-second opacity pulse
