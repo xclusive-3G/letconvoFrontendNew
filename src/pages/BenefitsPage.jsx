@@ -85,9 +85,12 @@ export default function BenefitsPage({ setPage }) {
   return (
     <main style={{ position:"relative", zIndex:10 }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <PageHero chip="Answer calls. Capture leads. Book appointments." title="AI Receptionist for Small Businesses"
-        hlWord="AI Receptionist"
-        sub="For small businesses in the USA and Canada. Answer calls, capture caller details, and book appointments using your configured availability, even when your team is busy."
+      <PageHero chip="Calls. Appointments. Follow-ups. 24/7." title="Never Miss a Business Call Again"
+        hlWord="Business Call"
+        sub={[
+          "LetConvo is an automated business phone answering and appointment management platform that helps businesses handle incoming calls, schedule appointments, respond to customer enquiries, and manage follow-ups 24/7.",
+          "Focus on growing your business while LetConvo handles your routine customer communications.",
+        ]}
         primaryBtn="Try 15 Free Minutes"   primaryAction={() => setPage("getstarted")}
         secondaryBtn="View Pricing"     secondaryAction={() => setPage("pricing")} />
 
@@ -152,10 +155,10 @@ export default function BenefitsPage({ setPage }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
           <Reveal className="md:col-span-8">
             <div className="relative overflow-hidden bg-[#e2ddd6] border border-[#ccc5ba]/50 p-6 sm:p-9 flex flex-col justify-end" style={{ minHeight:180 }}>
-              <div className="absolute inset-0 opacity-10" style={{ backgroundImage:"url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&auto=format&fit=crop&q=60')", backgroundSize:"cover", backgroundPosition:"center" }}/>
+              <div className="absolute inset-0 opacity-40" style={{ backgroundImage:"radial-gradient(rgba(139,110,60,.35) 1px, transparent 1.2px)", backgroundSize:"18px 18px" }}/>
               <div className="relative z-10">
-                <h3 className="font-syne font-black text-[#8B6E3C] uppercase tracking-tight mb-1.5 text-[15px] sm:text-[17px]">Elite Reliability</h3>
-                <p className="text-[#4E4439]/75 max-w-sm leading-relaxed text-[12px] sm:text-[12.5px]">Our enterprise architecture ensures peak performance with zero latency.</p>
+                <h3 className="font-syne font-black text-[#8B6E3C] uppercase tracking-tight mb-1.5 text-[15px] sm:text-[17px]">Always On</h3>
+                <p className="text-[#4E4439]/75 max-w-sm leading-relaxed text-[12px] sm:text-[12.5px]">Calls are answered day and night, including weekends and holidays, so customers never reach voicemail.</p>
               </div>
             </div>
           </Reveal>
@@ -163,8 +166,8 @@ export default function BenefitsPage({ setPage }) {
             <div className="bg-[#8B6E3C] p-6 sm:p-8 flex flex-col justify-between text-white" style={{ minHeight:180 }}>
               <span className="material-symbols-outlined text-[28px] sm:text-[34px]" style={{ fontVariationSettings:"'FILL' 1" }}>bolt</span>
               <div>
-                <h3 className="font-syne font-black uppercase tracking-tight mb-1.5 text-[14px] sm:text-[15px]">Instant Sync</h3>
-                <p className="text-white/78 leading-relaxed text-[12px] sm:text-[12.5px]">Direct connection to enterprise CRMs and 2,000+ productivity tools.</p>
+                <h3 className="font-syne font-black uppercase tracking-tight mb-1.5 text-[14px] sm:text-[15px]">Connects to Your Tools</h3>
+                <p className="text-white/78 leading-relaxed text-[12px] sm:text-[12.5px]">Send every call and booking to Zapier, Make, or your own webhook, and on to the apps you already use.</p>
               </div>
             </div>
           </Reveal>
@@ -184,8 +187,8 @@ export default function BenefitsPage({ setPage }) {
           </Reveal>
           <Reveal delay={.1} className="md:col-span-8">
             <div className="relative overflow-hidden border border-[#ccc5ba]/50" style={{ minHeight:160 }}>
-              <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=800&auto=format&fit=crop&q=60" alt="" className="w-full h-full object-cover absolute inset-0" style={{opacity:.4}}/>
-              <div className="absolute inset-0 bg-gradient-to-t from-white/97 via-white/55 to-transparent"/>
+              <div className="absolute inset-0" style={{ background:"linear-gradient(135deg, #e6f4f3 0%, #fbf8f4 60%)" }}/>
+              <span className="material-symbols-outlined absolute top-4 right-5 text-[#0097A7]/70 text-[30px] sm:text-[36px]">forward_to_inbox</span>
               <div className="absolute bottom-0 left-0 p-4 sm:p-6">
                 <h3 className="font-syne font-black text-[#1A1614] uppercase tracking-tight mb-1 text-[13px] sm:text-[14px]">Seamless Transition</h3>
                 <p className="text-[#4E4439]/75 max-w-sm text-[11.5px] sm:text-[12.5px] leading-relaxed">When a caller needs a person, Letconvo passes their details to your team for a quick follow-up.</p>

@@ -5,7 +5,8 @@ export default function PageHero({ chip, title, hlWord, sub, primaryBtn, primary
   return (
     <section style={{
       position:"relative", width:"100%",
-      height:"100vh", minHeight:480, maxHeight:820,
+      /* grows with its text on short phones instead of clipping it */
+      minHeight:"max(480px, min(100svh, 820px))", paddingTop:96,
       display:"flex", flexDirection:"column", justifyContent:"flex-end",
       overflow:"hidden",
     }}>
@@ -25,26 +26,30 @@ export default function PageHero({ chip, title, hlWord, sub, primaryBtn, primary
           style={{
             fontFamily:"'Syne',sans-serif", fontWeight:900, color:"#ffffff",
             textTransform:"uppercase", lineHeight:1.02, letterSpacing:"-0.02em",
-            /* mobile: 34px → tablet: 48px → desktop: 64px */
-            fontSize:"clamp(32px, 6.5vw, 64px)",
-            maxWidth:600, margin:0,
+            /* scales with the screen so long words never run off a phone */
+            fontSize:"clamp(28px, 8vw, 64px)",
+            maxWidth:640, margin:0, overflowWrap:"break-word", hyphens:"auto",
           }}>
           {hlWord ? (
             <>{parts[0]}<span style={{ background:"linear-gradient(90deg,#F59E0B,#06B6D4)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text" }}>{hlWord}</span>{parts[1]}</>
           ) : title}
         </motion.h1>
         {sub && (
-          <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.26,duration:.5,ease:[.16,1,.3,1]}}
-            style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"clamp(12px,1.6vw,14px)", color:"rgba(255,255,255,0.68)", lineHeight:1.65, marginTop:12, maxWidth:300 }}>
-            {sub}
-          </motion.p>
+          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.26,duration:.5,ease:[.16,1,.3,1]}}
+            style={{ marginTop:12, maxWidth:520 }}>
+            {[].concat(sub).map((line, i) => (
+              <p key={i} style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"clamp(13px,1.6vw,15px)", color:i ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.72)", fontWeight:i ? 500 : 400, lineHeight:1.6, margin:i ? "10px 0 0" : 0 }}>
+                {line}
+              </p>
+            ))}
+          </motion.div>
         )}
         {(primaryBtn || secondaryBtn) && (
           <motion.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:.36,duration:.45,ease:[.16,1,.3,1]}}
             style={{ display:"flex", gap:10, marginTop:20, flexWrap:"wrap" }}>
             {primaryBtn && (
               <button onClick={primaryAction}
-                style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:"clamp(10px,1.2vw,12px)", textTransform:"uppercase", letterSpacing:"0.1em", background:"#2d2416", color:"#ffffff", border:"none", padding:"10px 20px", cursor:"pointer" }}
+                style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:"clamp(10px,1.2vw,12px)", textTransform:"uppercase", letterSpacing:"0.1em", background:"#2d2416", color:"#ffffff", border:"none", padding:"12px 20px", minHeight:44, cursor:"pointer" }}
                 onMouseEnter={e=>e.currentTarget.style.background="#000"}
                 onMouseLeave={e=>e.currentTarget.style.background="#2d2416"}>
                 {primaryBtn}
@@ -52,7 +57,7 @@ export default function PageHero({ chip, title, hlWord, sub, primaryBtn, primary
             )}
             {secondaryBtn && (
               <button onClick={secondaryAction}
-                style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:"clamp(10px,1.2vw,12px)", textTransform:"uppercase", letterSpacing:"0.1em", background:"transparent", color:"#ffffff", border:"1px solid rgba(255,255,255,0.5)", padding:"10px 20px", cursor:"pointer" }}
+                style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:"clamp(10px,1.2vw,12px)", textTransform:"uppercase", letterSpacing:"0.1em", background:"transparent", color:"#ffffff", border:"1px solid rgba(255,255,255,0.5)", padding:"12px 20px", minHeight:44, cursor:"pointer" }}
                 onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,0.1)"}
                 onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
                 {secondaryBtn}

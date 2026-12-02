@@ -60,12 +60,12 @@ export default function Navbar({ page, setPage }) {
         </div>
 
         {/* Mobile: Login link + hamburger */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="flex md:hidden items-center gap-1">
           <button onClick={() => go(isLoggedIn ? "dashboard" : "login")}
-            className="font-syne font-semibold text-[11px] uppercase tracking-[.08em] text-[#4E4439]/55 hover:text-[#8B6E3C] transition-colors">
+            className="px-2 py-3 font-syne font-semibold text-[11px] uppercase tracking-[.08em] text-[#4E4439]/55 hover:text-[#8B6E3C] transition-colors">
             {isLoggedIn ? "Dashboard" : "Login"}
           </button>
-          <button className="p-1.5 text-[#8B6E3C]" onClick={() => setOpen(!open)} aria-label="Menu">
+          <button className="p-3 -mr-3 text-[#8B6E3C]" onClick={() => setOpen(!open)} aria-label="Menu">
             <div className={`w-[18px] h-[1.5px] bg-current mb-[4px] transition-all origin-center ${open ? "rotate-45 translate-y-[5.5px]" : ""}`} />
             <div className={`w-[18px] h-[1.5px] bg-current transition-all origin-center ${open ? "-rotate-45" : ""}`} />
           </button>

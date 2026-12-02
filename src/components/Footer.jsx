@@ -26,11 +26,11 @@ export default function Footer({ setPage }) {
           </div>
           <nav aria-label="Solutions">
             <div className="font-syne font-bold uppercase tracking-[.12em] text-[#1A1614] text-[10px] mb-3">Solutions</div>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col md:gap-2">
               {SOLUTIONS.map(({ id, label }) => (
                 <li key={id}>
                   <a href={PAGE_PATHS[id]} onClick={go(id)}
-                    className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">
+                    className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">
                     {label}
                   </a>
                 </li>
@@ -39,12 +39,12 @@ export default function Footer({ setPage }) {
           </nav>
           <nav aria-label="Company">
             <div className="font-syne font-bold uppercase tracking-[.12em] text-[#1A1614] text-[10px] mb-3">Company</div>
-            <ul className="flex flex-col gap-2">
-              <li><a href={PAGE_PATHS.blog} onClick={go("blog")} className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Blog</a></li>
-              <li><a href={PAGE_PATHS.contact} onClick={go("contact")} className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Contact</a></li>
-              <li><a href={PAGE_PATHS.terms} onClick={go("terms")} className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Terms</a></li>
-              <li><a href={PAGE_PATHS.privacy} onClick={go("privacy")} className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Privacy</a></li>
-              <li><a href={PAGE_PATHS["refund-policy"]} onClick={go("refund-policy")} className="text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Refund Policy</a></li>
+            <ul className="flex flex-col md:gap-2">
+              <li><a href={PAGE_PATHS.blog} onClick={go("blog")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Blog</a></li>
+              <li><a href={PAGE_PATHS.contact} onClick={go("contact")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Contact</a></li>
+              <li><a href={PAGE_PATHS.terms} onClick={go("terms")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Terms</a></li>
+              <li><a href={PAGE_PATHS.privacy} onClick={go("privacy")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Privacy</a></li>
+              <li><a href={PAGE_PATHS["refund-policy"]} onClick={go("refund-policy")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Refund Policy</a></li>
             </ul>
           </nav>
         </div>
