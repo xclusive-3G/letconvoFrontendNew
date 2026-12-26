@@ -153,6 +153,10 @@ const fetchBillingSummary = async () => {
 // planSlug) or a one-time top-up (mode: "topup", amount), then redirects the
 // whole page there — we never collect card details ourselves. Throws on
 // failure so callers can show the error inline instead of navigating away.
+// A client who already subscribes gets a plan change on the same subscription
+// instead: the first response asks for confirmation (the saved card is
+// charged), and the confirmed call returns { planChanged, message }. Returns
+// null if they decline.
 const startCheckout = async (mode, extra = {}) => {
   const token = localStorage.getItem("token");
 
@@ -162,7 +166,12 @@ const startCheckout = async (mode, extra = {}) => {
     { headers: { Authorization: `Bearer ${token}` } }
   );
 
-  window.location.href = res.data.url;
+  if (res.data.requiresConfirmation) {
+    if (!window.confirm(res.data.message)) return null;
+    return startCheckout(mode, { ...extra, confirm: true });
+  }
+  if (res.data.url) window.location.href = res.data.url;
+  return res.data;
 };
 
 const saveAutoTopUp = async ({ enabled, threshold, amount }) => {
@@ -238,6 +247,7 @@ export default function BalancePage({ setActivePage }) {
   };
   const [subscribingPlan, setSubscribingPlan] = useState(null);
   const [planError, setPlanError] = useState(null);
+  const [planChangeNotice, setPlanChangeNotice] = useState(null);
 
   // Paystack redirects back to ?checkout=verify&reference=...#dashboard
   // after checkout (kept in the query string, not the hash, so App.jsx's
@@ -289,9 +299,17 @@ export default function BalancePage({ setActivePage }) {
 
   const handleSubscribe = async (planSlug) => {
     setPlanError(null);
+    setPlanChangeNotice(null);
     setSubscribingPlan(planSlug);
     try {
-      await startCheckout("subscription", { planSlug });
+      const result = await startCheckout("subscription", { planSlug });
+      if (result?.url) return; // leaving for checkout
+      setSubscribingPlan(null);
+      if (result?.planChanged) {
+        setPlanChangeNotice(result.message);
+        // The new plan and minutes arrive by webhook a few seconds later.
+        [2000, 6000, 15000].forEach((ms) => setTimeout(() => refetch(), ms));
+      }
     } catch (err) {
       setSubscribingPlan(null);
       setPlanError(err?.response?.data?.error || "Couldn't start checkout for that plan.");
@@ -458,6 +476,10 @@ export default function BalancePage({ setActivePage }) {
             {subscribingPlan === balanceData.planSlug ? "Redirecting…" : "Subscribe Now"}
           </motion.button>
         </div>
+      )}
+
+      {planChangeNotice && (
+        <div role="status" style={{ marginBottom: 14, padding: "10px 16px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: 7, fontSize: 12, color: "#047857" }}>{planChangeNotice}</div>
       )}
 
       {planError && (
