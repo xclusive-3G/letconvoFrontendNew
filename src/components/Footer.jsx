@@ -50,13 +50,6 @@ export default function Footer({ setPage }) {
         </div>
         <div className="flex flex-col sm:flex-row flex-wrap justify-between items-center gap-4 pt-5">
           <div className="text-[11px] text-[#4E4439]/50">© {new Date().getFullYear()} Letconvo AI. Excellence in reception automation.</div>
-          <div className="flex gap-2">
-            {["share", "hub"].map(ic => (
-              <div key={ic} className="w-8 h-8 rounded-sm border border-[#d4c8b8]/60 flex items-center justify-center text-[#4E4439]/50 hover:bg-[#8B6E3C] hover:text-white hover:border-[#8B6E3C] transition-all cursor-pointer">
-                <span className="material-symbols-outlined text-[13px]">{ic}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

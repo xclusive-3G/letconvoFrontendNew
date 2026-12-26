@@ -5,8 +5,7 @@ import Reveal from "../components/Reveal";
 import Footer from "../components/Footer";
 import { submitContactMessage } from "../api/contactApi";
 
-const INFO=[{icon:"mail",label:"Email",val:"hello@letconvo.live"},{icon:"call",label:"Phone",val:"+1 (800) 555-Letconvo"},{icon:"schedule",label:"Response Time",val:"Within 2 business hours"},{icon:"support_agent",label:"Support Hours",val:"24/7 for active clients"}];
-const OFFICES=[{tag:"Headquarters",city:"San Francisco, CA",addr:["100 Market Street, Suite 800","San Francisco, CA 94105","United States"]},{tag:"EMEA",city:"London, UK",addr:["30 St Mary Axe, Level 12","London EC3A 8BF","United Kingdom"]},{tag:"Africa",city:"Lagos, Nigeria",addr:["Victoria Island Business Hub","Adeola Odeku Street","Lagos, Nigeria"]}];
+const INFO=[{icon:"mail",label:"Email",val:"hello@letconvo.live"},{icon:"schedule",label:"Response Time",val:"Within 2 business hours"},{icon:"support_agent",label:"Support Hours",val:"24/7 for active clients"}];
 const INTERESTS=["General information","Starter plan","Growth plan","Enterprise / Agency","Custom demo"];
 const inputCls="text-[12.5px] text-[#1A1614] bg-white border border-[#d4c8b8]/70 rounded-sm px-3 py-2 w-full focus:outline-none focus:border-[#8B6E3C] transition-colors";
 
@@ -120,23 +119,6 @@ export default function ContactPage({setPage}) {
         </div>
       </S>
 
-      {/* Offices — stacked mobile, 3-col md */}
-      <S bg="rgb(247,243,239)">
-        <Reveal className="mb-6 sm:mb-7">
-          <h2 className="font-syne font-black uppercase tracking-tight text-[#1A1614]" style={{fontSize:"clamp(18px,2.5vw,24px)"}}>Global Presence</h2>
-        </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {OFFICES.map((o,i)=>(
-            <Reveal key={o.city} delay={i*.08}>
-              <div className="bg-white border border-[#d4c8b8]/60 rounded-sm p-5 shadow-sm">
-                <span className="inline-block px-2 py-0.5 bg-[#f7f2ec] border border-[#d4c8b8]/60 text-[9px] font-syne font-bold uppercase tracking-[.1em] text-[#8B6E3C] mb-3 rounded-sm">{o.tag}</span>
-                <h4 className="font-syne font-bold text-[13px] uppercase tracking-tight text-[#1A1614] mb-1.5">{o.city}</h4>
-                <p className="text-[12px] text-[#4E4439]/65 leading-relaxed">{o.addr.map((l,j)=><span key={j}>{l}<br/></span>)}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </S>
       <Footer setPage={setPage}/>
     </main>
   );

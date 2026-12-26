@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 
 const PLANS=[
   {tier:"Starter",price:"$60",desc:"For solo practitioners.",feats:["24/7 Response Time","Basic Call Logs","150 Minutes Included","Professional Greetings","Call Records","Appointments","Analytics","Live Calls","Missed-Call Callback","Appointment Rescheduling"],dim:["CRM Integration","White-label Dashboard"],featured:true,available:true,cta:"Try 15 Free Minutes",target:"getstarted"},
-  {tier:"Growth",price:"$149",desc:"For growing businesses that demand full automation.",feats:["Everything in Starter","500 Minutes Included","Lowest per-minute rate","Google Calendar Booking","Custom Logic Scripts","Full CRM Integration","Advanced Analytics"],dim:[],featured:false,available:true,cta:"Try 15 Free Minutes",target:"getstarted"},
+  {tier:"Growth",price:"$149",desc:"For growing businesses that demand full automation.",feats:["Everything in Starter","500 Minutes Included","Google Calendar Booking","Custom Logic Scripts","Full CRM Integration","Advanced Analytics"],dim:[],featured:false,available:true,cta:"Try 15 Free Minutes",target:"getstarted"},
   {tier:"Enterprise",price:"$399",contact:true,desc:"White-label solutions at scale.",feats:["Everything in Growth","1,500 Minutes Included","Multi-Practice Support","Priority Support","White-label Dashboard","API & Automations"],dim:[],featured:false,available:true,cta:"Contact Sales",target:"contact"},
 ];
 const TABLE=[["24/7 AI answering","✓","✓","✓"],["Included minutes","150","500","1,500"],["SMS follow-up","✓","✓","✓"],["Call records","✓","✓","✓"],["Appointments","✓","✓","✓"],["Appointment rescheduling","✓","✓","✓"],["Missed-call callback","✓","✓","✓"],["Live calls","✓","✓","✓"],["Analytics","✓","✓","✓"],["Calendar booking","—","✓","✓"],["CRM integration","—","✓","✓"],["Advanced analytics","—","✓","✓"],["Priority support","—","—","✓"],["White-label","—","—","✓"],["Multi-location","—","—","✓"]];
@@ -57,7 +57,7 @@ export default function PricingPage({setPage}) {
           <h2 className="font-syne font-black uppercase tracking-tight text-[#1A1614] leading-tight" style={{fontSize:"clamp(20px,3.2vw,30px)"}}>
             Choose Your <span style={{color:"#8B6E3C"}}>Plan</span>
           </h2>
-          <p className="text-[12px] text-[#4E4439]/65 mt-2 max-w-sm mx-auto leading-relaxed">Test with real calls before choosing a plan. Future plan details may change before launch.</p>
+          <p className="text-[12px] text-[#4E4439]/65 mt-2 max-w-sm mx-auto leading-relaxed">Test with real calls before choosing a plan.</p>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 items-start">
           {PLANS.map((p,i)=>(
