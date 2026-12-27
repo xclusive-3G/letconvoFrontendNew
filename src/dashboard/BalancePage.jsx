@@ -623,6 +623,12 @@ export default function BalancePage({ setActivePage }) {
             const busy = subscribingPlan === p.slug;
             const available = p.slug === "starter" || p.slug === "growth";
             const contact = p.slug === "premium";
+            // The plan picked at signup shows as current before it's paid for,
+            // and stays current after a subscription ends. Both need a way to
+            // pay. Hidden right after a payment, until the webhook confirms it.
+            const unpaidCurrent = p.current && available
+              && ["trial", "canceled"].includes(balanceData?.subscriptionStatus)
+              && checkoutNotice !== "success";
             return (
             <div key={p.name} style={{ borderRadius: 8, padding: "16px 18px", position: "relative", border: p.current ? `1.5px solid ${Pr}` : "1px solid #e8e2d8", background: p.current ? `${Pr}06` : "#fff", opacity: available || contact || p.current ? 1 : 0.6 }}
               title={available || contact || p.current ? undefined : "This plan is still under build and isn't available yet"}>
@@ -640,10 +646,10 @@ export default function BalancePage({ setActivePage }) {
                   <span style={{ fontSize: 11, color: "#4E4439" }}>{f}</span>
                 </div>
               ))}
-              {!p.current && (
+              {(!p.current || unpaidCurrent) && (
                 <button onClick={() => { if (contact) { try { sessionStorage.setItem("contact_interest", "Enterprise / Agency"); } catch (e) {} window.location.href = "/contact"; return; } if (available) handleSubscribe(p.slug); }} disabled={busy || (!available && !contact)}
-                  style={{ marginTop: 12, width: "100%", padding: "7px", border: `1.5px solid ${available || contact ? Pr : "#d4c8b8"}`, background: "transparent", color: available || contact ? Pr : "#8B7060", borderRadius: 5, cursor: !available && !contact ? "not-allowed" : busy ? "wait" : "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  {contact ? "Contact Sales" : !available ? "Coming Soon" : busy ? "Redirecting…" : isDowngrade ? "Downgrade" : "Upgrade →"}
+                  style={{ marginTop: 12, width: "100%", padding: "7px", border: `1.5px solid ${available || contact ? Pr : "#d4c8b8"}`, background: unpaidCurrent ? Pr : "transparent", color: unpaidCurrent ? "#fff" : available || contact ? Pr : "#8B7060", borderRadius: 5, cursor: !available && !contact ? "not-allowed" : busy ? "wait" : "pointer", fontFamily: "Syne,sans-serif", fontWeight: 700, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                  {contact ? "Contact Sales" : !available ? "Coming Soon" : busy ? "Redirecting…" : unpaidCurrent ? "Subscribe Now" : isDowngrade ? "Downgrade" : "Upgrade →"}
                 </button>
               )}
             </div>
