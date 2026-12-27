@@ -656,6 +656,7 @@ export default function BalancePage({ setActivePage }) {
             );
           })}
         </div>
+        <p style={{ margin: "14px 0 0", fontSize: 11.5, color: "#6b5a4c", textAlign: "center", lineHeight: 1.6 }}>Plans renew automatically each month. Unused plan minutes don't roll over; top-up balance does. Cancel anytime.</p>
       </Section>
 
       {/* Transactions */}

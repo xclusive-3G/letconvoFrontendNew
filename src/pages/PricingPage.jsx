@@ -100,6 +100,7 @@ export default function PricingPage({setPage}) {
             </Reveal>
           ))}
         </div>
+        <p className="text-[12px] text-[#4E4439]/80 text-center mt-6 max-w-lg mx-auto leading-relaxed">Plans renew automatically each month. Unused plan minutes don't roll over; top-up balance does. Cancel anytime.</p>
       </S>
 
       {/* Feature table — scrollable on mobile */}
