@@ -54,6 +54,13 @@ export const fetchAppointments = async () => {
   return (data.appointments || []).map(mapBooking);
 };
 
+export const fetchAppointmentActivity = async (id) => {
+  const { data } = await axios.get(`${API}/me/appointments/${id}/activity`, {
+    headers: authHeaders(),
+  });
+  return data.activity || [];
+};
+
 export const updateAppointment = async (id, updates) => {
   const { data } = await axios.patch(`${API}/me/appointments/${id}`, updates, {
     headers: authHeaders(),

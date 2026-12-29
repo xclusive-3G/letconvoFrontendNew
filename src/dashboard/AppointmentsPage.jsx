@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { fetchAppointments, updateAppointment, sendReminderSms } from "../api/appointmentsApi";
+import { fetchAppointments, fetchAppointmentActivity, updateAppointment, sendReminderSms } from "../api/appointmentsApi";
 
 const Pr = "#8B6E3C";
 
@@ -43,12 +43,50 @@ function AppointmentCard({ appt, onClick }) {
   );
 }
 
+const ACTIVITY_ICONS = { booked:"event", calendar:"calendar_month", updated:"edit_calendar", cancelled:"event_busy", reminder_call:"call", sms:"sms" };
+
+function activityTime(at) {
+  const minutes = Math.floor((Date.now() - new Date(at).getTime()) / 60000);
+  if (minutes < 1) return "Just now";
+  const ago = (n, unit) => `${n} ${unit}${n===1?"":"s"} ago`;
+  if (minutes < 60) return ago(minutes, "minute");
+  if (minutes < 1440) return ago(Math.floor(minutes/60), "hour");
+  if (minutes < 10080) return ago(Math.floor(minutes/1440), "day");
+  return new Date(at).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+}
+
+function ActivityTimeline({ appointmentId }) {
+  const { data: activity = [], isLoading, error } = useQuery({
+    queryKey: ["appointment-activity", appointmentId],
+    queryFn: () => fetchAppointmentActivity(appointmentId),
+  });
+
+  if (isLoading) return <div style={{ fontSize:12, color:"#8B7060" }}>Loading activity…</div>;
+  if (error) return <div style={{ fontSize:12, color:"#8B7060" }}>Couldn't load activity. Close this and open it again to retry.</div>;
+
+  return activity.map((item,i)=>(
+    <div key={i} style={{ display:"flex", gap:10, paddingBottom:10, position:"relative" }}>
+      <div style={{ display:"flex", flexDirection:"column", alignItems:"center" }}>
+        <div style={{ width:26, height:26, borderRadius:"50%", background:`${Pr}15`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1 }}>
+          <span className="material-symbols-outlined" style={{ fontSize:13, color:Pr }}>{ACTIVITY_ICONS[item.type]||"event"}</span>
+        </div>
+        {i<activity.length-1&&<div style={{ width:1, flex:1, background:"#e8e2d8", marginTop:3 }}/>}
+      </div>
+      <div style={{ paddingTop:3 }}>
+        <div style={{ fontSize:12, color:"#1A1614" }}>{item.title}</div>
+        {item.at&&<div title={new Date(item.at).toLocaleString()} style={{ fontSize:10, color:"#8B7060", marginTop:1 }}>{activityTime(item.at)}</div>}
+      </div>
+    </div>
+  ));
+}
+
 function AppointmentDrawer({ appt, onClose, onSave, saving }) {
   const [status, setStatus] = useState(appt.rawStatus);
   const [notes, setNotes] = useState(appt.notes||"");
   const [rescheduling, setRescheduling] = useState(false);
   const [newDate, setNewDate] = useState(appt.raw_date||"");
   const [newTime, setNewTime] = useState((appt.raw_time||"").slice(0,5));
+  const queryClient = useQueryClient();
   const [reminderState, setReminderState] = useState("idle"); // idle | sending | sent | error
 
   const handleSendReminder = async () => {
@@ -56,6 +94,7 @@ function AppointmentDrawer({ appt, onClose, onSave, saving }) {
     try {
       await sendReminderSms(appt.id);
       setReminderState("sent");
+      queryClient.invalidateQueries({ queryKey: ["appointment-activity", appt.id] });
     } catch (err) {
       console.error("Failed to send reminder SMS:", err);
       setReminderState("error");
@@ -133,20 +172,7 @@ function AppointmentDrawer({ appt, onClose, onSave, saving }) {
         </div>
         <div>
           <div style={{ fontSize:10, fontFamily:"Syne,sans-serif", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:"#8B7060", marginBottom:8 }}>Activity Timeline</div>
-          {[["Appointment booked by AI","2 hours ago","event"],["SMS confirmation sent","2 hours ago","sms"],["Patient confirmed via SMS","1 hour ago","check_circle"]].map(([ev,t,ic],i)=>(
-            <div key={i} style={{ display:"flex", gap:10, paddingBottom:10, position:"relative" }}>
-              <div style={{ display:"flex", flexDirection:"column", alignItems:"center" }}>
-                <div style={{ width:26, height:26, borderRadius:"50%", background:`${Pr}15`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1 }}>
-                  <span className="material-symbols-outlined" style={{ fontSize:13, color:Pr }}>{ic}</span>
-                </div>
-                {i<2&&<div style={{ width:1, flex:1, background:"#e8e2d8", marginTop:3 }}/>}
-              </div>
-              <div style={{ paddingTop:3 }}>
-                <div style={{ fontSize:12, color:"#1A1614" }}>{ev}</div>
-                <div style={{ fontSize:10, color:"#8B7060", marginTop:1 }}>{t}</div>
-              </div>
-            </div>
-          ))}
+          <ActivityTimeline appointmentId={appt.id}/>
         </div>
       </div>
       <div style={{ padding:"14px 20px", borderTop:"1px solid #f0ebe4", display:"flex", gap:8, flexShrink:0 }}>
@@ -176,6 +202,7 @@ export default function AppointmentsPage() {
     try {
       await updateAppointment(id, updates);
       await queryClient.invalidateQueries({ queryKey: ["appointments"] });
+      queryClient.invalidateQueries({ queryKey: ["appointment-activity", id] });
       setSelected(null);
     } catch (err) {
       console.error("Failed to update appointment:", err);
