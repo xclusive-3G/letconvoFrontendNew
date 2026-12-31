@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { id:"pricing",  label:"Pricing"  },
   { id:"about",    label:"About"    },
   { id:"contact",  label:"Contact"  },
-  { id:"blog",     label:"Blog"     },
 ];
 
 export default function Navbar({ page, setPage }) {
