@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import PageHero  from "../components/PageHero";
 import Reveal    from "../components/Reveal";
+import AboutSection from "../components/AboutSection";
 
 import Footer    from "../components/Footer";
 import { PAGE_PATHS } from "../config/routes";
@@ -149,6 +150,8 @@ export default function BenefitsPage({ setPage }) {
           </div>
         </Reveal>
       </S>
+
+      <AboutSection />
 
       {/* Bento grid — stacked on mobile, 12-col on md */}
       <S bg="rgb(236,231,224)" className="py-8 sm:py-10">

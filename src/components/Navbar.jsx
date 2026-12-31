@@ -6,6 +6,7 @@ import letconvoLogo from "../assets/letconvo-logo.svg";
 const NAV_LINKS = [
   { id:"benefits", label:"Features" },
   { id:"pricing",  label:"Pricing"  },
+  { id:"about",    label:"About"    },
   { id:"contact",  label:"Contact"  },
   { id:"blog",     label:"Blog"     },
 ];
@@ -34,7 +35,7 @@ export default function Navbar({ page, setPage }) {
         </a>
 
         {/* Desktop centre nav */}
-        <nav className="hidden md:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden lg:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
           {NAV_LINKS.map(({ id, label }) => (
             <a key={label} href={PAGE_PATHS[id]} onClick={(event) => { event.preventDefault(); go(id); }}
               className={`relative font-syne font-semibold text-[11.5px] uppercase tracking-[.08em] pb-0.5 transition-colors duration-200 ${
@@ -47,7 +48,7 @@ export default function Navbar({ page, setPage }) {
         </nav>
 
         {/* Desktop actions */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <button onClick={() => go(isLoggedIn ? "dashboard" : "login")}
             className="font-syne font-semibold text-[11.5px] uppercase tracking-[.08em] text-[#4E4439]/55 hover:text-[#8B6E3C] transition-colors">
             {isLoggedIn ? "Dashboard" : "Login"}
@@ -60,7 +61,7 @@ export default function Navbar({ page, setPage }) {
         </div>
 
         {/* Mobile: Login link + hamburger */}
-        <div className="flex md:hidden items-center gap-1">
+        <div className="flex lg:hidden items-center gap-1">
           <button onClick={() => go(isLoggedIn ? "dashboard" : "login")}
             className="px-2 py-3 font-syne font-semibold text-[11px] uppercase tracking-[.08em] text-[#4E4439]/55 hover:text-[#8B6E3C] transition-colors">
             {isLoggedIn ? "Dashboard" : "Login"}
@@ -77,7 +78,7 @@ export default function Navbar({ page, setPage }) {
         {open && (
           <motion.div initial={{ height:0, opacity:0 }} animate={{ height:"auto", opacity:1 }} exit={{ height:0, opacity:0 }}
             transition={{ duration:.25, ease:[.16,1,.3,1] }}
-            className="md:hidden bg-white border-t border-[#d4c8b8]/40 overflow-hidden shadow-md">
+            className="lg:hidden bg-white border-t border-[#d4c8b8]/40 overflow-hidden shadow-md">
             <div className="px-5 py-5 flex flex-col gap-4">
               {NAV_LINKS.map(({ id, label }) => (
                 <a key={label} href={PAGE_PATHS[id]} onClick={(event) => { event.preventDefault(); go(id); }}

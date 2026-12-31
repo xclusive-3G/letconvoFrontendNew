@@ -1,5 +1,7 @@
 export const PAGE_PATHS = {
   benefits: "/",
+  // A section of the home page, not a page of its own (see App.jsx).
+  about: "/#about",
   pricing: "/pricing",
   contact: "/contact",
   blog: "/blog",

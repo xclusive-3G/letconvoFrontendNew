@@ -64,9 +64,19 @@ export default function App() {
   const [page, setPage] = useState(getInitialPage);
 
   const changePage = useCallback((p) => {
+    if (p === "about") {
+      if (window.location.pathname + window.location.hash !== PAGE_PATHS.about) window.history.pushState({}, "", PAGE_PATHS.about);
+      setTimeout(() => {
+        setPage("benefits");
+        // Already on the home page: scroll there. Otherwise AboutSection
+        // does it itself once the home page has mounted.
+        document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return;
+    }
     const nextPage = VALID_PAGES.has(p) ? p : "benefits";
     const nextPath = PAGE_PATHS[nextPage] || PAGE_PATHS.benefits;
-    if (window.location.pathname !== nextPath) window.history.pushState({}, "", nextPath);
+    if (window.location.pathname + window.location.hash !== nextPath) window.history.pushState({}, "", nextPath);
     setTimeout(() => {
       setPage(nextPage);
       window.scrollTo({ top: 0, behavior: "instant" }); // ← after mount
