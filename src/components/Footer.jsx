@@ -41,6 +41,7 @@ export default function Footer({ setPage }) {
             <div className="font-syne font-bold uppercase tracking-[.12em] text-[#1A1614] text-[10px] mb-3">Company</div>
             <ul className="flex flex-col md:gap-2">
               <li><a href={PAGE_PATHS.about} onClick={go("about")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">About</a></li>
+              <li><a href={PAGE_PATHS.blog} onClick={go("blog")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Blog</a></li>
               <li><a href={PAGE_PATHS.contact} onClick={go("contact")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Contact</a></li>
               <li><a href={PAGE_PATHS.terms} onClick={go("terms")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Terms</a></li>
               <li><a href={PAGE_PATHS.privacy} onClick={go("privacy")} className="inline-block py-2.5 md:py-0 text-[12px] md:text-[11.5px] text-[#4E4439]/60 hover:text-[#8B6E3C] transition-colors">Privacy</a></li>
